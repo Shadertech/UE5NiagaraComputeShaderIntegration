@@ -52,6 +52,17 @@ struct FST_PingPongBuffer
 		UST_ComputeFunctionLibrary::RegisterUAV(GraphBuilder, WritePooled, writeName, WriteScopedRef, WriteScopedUAV);
 	}
 
+	/**
+	 * Call after the pass that wrote WriteScopedRef: what was written becomes next frame's read buffer, and the buffer
+	 * that was read becomes next frame's write target, so a pass never reads and writes the same buffer.
+	 */
+	void QueueExtractionAndSwap(FRDGBuilder& GraphBuilder)
+	{
+		TRefCountPtr<FRDGPooledBuffer> PreviousRead = ReadPooled;
+		GraphBuilder.QueueBufferExtraction(WriteScopedRef, &ReadPooled);
+		WritePooled = MoveTemp(PreviousRead);
+	}
+
 	~FST_PingPongBuffer()
 	{
 		ReleaseData();

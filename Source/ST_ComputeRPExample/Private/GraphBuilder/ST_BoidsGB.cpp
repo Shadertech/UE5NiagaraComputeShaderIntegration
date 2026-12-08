@@ -53,7 +53,7 @@ void FST_GraphBullder_Boids::InitBoidsExample_RenderThread(FRDGBuilder& GraphBui
 		PassParameters,
 		GroupCounts);
 
-	GraphBuilder.QueueBufferExtraction(BoidsPingPongBuffer.WriteScopedRef, &BoidsPingPongBuffer.ReadPooled);
+	BoidsPingPongBuffer.QueueExtractionAndSwap(GraphBuilder);
 }
 
 void FST_GraphBullder_Boids::GetBoidsExample_RenderThread(FRDGBuilder& GraphBuilder, FST_BoidsGPUDispatches& BoidsGPUDispatches)
@@ -124,7 +124,7 @@ void FST_GraphBullder_Boids::ExecuteBoidsExample_RenderThread(FRDGBuilder& Graph
 		GroupCounts);
 
 	//AddCopyBufferPass(GraphBuilder, BoidsPingPongBuffer.WriteScopedRef, BoidsPingPongBuffer.ReadScopedRef);
-	GraphBuilder.QueueBufferExtraction(BoidsPingPongBuffer.WriteScopedRef, &BoidsPingPongBuffer.ReadPooled);
+	BoidsPingPongBuffer.QueueExtractionAndSwap(GraphBuilder);
 }
 
 void FST_GraphBullder_Boids::ExecuteBoidsReadbackExample_RenderThread(FRDGBuilder& GraphBuilder, const TCHAR* OwnerName,  const FST_BoidCurrentParameters& BoidCurrentParameters, FST_BoidsRDGStateData& BoidsRDGStateData, FST_PingPongBuffer& BoidsPingPongBuffer, float DeltaTime, FST_BoidsGPUReadback& BoidsGPURequest)
