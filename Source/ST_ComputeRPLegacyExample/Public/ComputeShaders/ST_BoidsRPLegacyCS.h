@@ -19,7 +19,7 @@ class FST_BoidsExampleUniformParameters
 public:
 	void Bind(const FShaderParameterMap& ParameterMap);
 
-	void SetParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
+	void SetParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
 
 	friend FArchive& operator<<(FArchive& Ar, FST_BoidsExampleUniformParameters& P)
 	{
@@ -84,7 +84,7 @@ public:
 
 	explicit FST_BoidsRPInitLegacyExampleCS(const ShaderMetaType::CompiledShaderInitializerType& Initializer);
 
-	void SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
+	void SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
 	void SetBufferParameters(FRHIBatchedShaderParameters& BatchedParameters, FShaderResourceViewRHIRef readRef, FUnorderedAccessViewRHIRef writeRef);
 	void UnsetBufferParameters(FRHIBatchedShaderUnbinds& BatchedUnbinds);
 
@@ -104,7 +104,7 @@ public:
 	FST_BoidsRPUpdateLegacyExampleCS() {}
 	explicit FST_BoidsRPUpdateLegacyExampleCS(const ShaderMetaType::CompiledShaderInitializerType& Initializer);
 
-	void SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
+	void SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime);
 	void SetBufferParameters(FRHIBatchedShaderParameters& BatchedParameters, FShaderResourceViewRHIRef readRef, FUnorderedAccessViewRHIRef writeRef);
 	void UnsetBufferParameters(FRHIBatchedShaderUnbinds& BatchedUnbinds);
 
