@@ -55,7 +55,6 @@ int32 UST_BoidsSamplerExpression::Compile( FMaterialCompiler* Compiler, int32 Ou
 			CustomExpression->Code = TEXT("return GetNumBoids();");
 			return CustomExpression->Compile(Compiler, 0);
 		}
-			break;
 		case 1:
 		{
 			CustomExpression->OutputType = ECustomMaterialOutputType::CMOT_Float3;
@@ -73,7 +72,6 @@ int32 UST_BoidsSamplerExpression::Compile( FMaterialCompiler* Compiler, int32 Ou
 			CustomExpression->Code = TEXT("bool IsValid;\nSampleBoidsPosition(id, IsValid, OutValue);\nreturn 1;");
 			return CustomExpression->Compile(Compiler, 1);
 		}
-			break;
 		case 2:
 		{
 			CustomExpression->OutputType = ECustomMaterialOutputType::CMOT_Float3;
@@ -86,7 +84,6 @@ int32 UST_BoidsSamplerExpression::Compile( FMaterialCompiler* Compiler, int32 Ou
 			CustomExpression->Code = TEXT("bool IsValid;\nfloat3 OutValue;\nSampleBoidsVelocity(id, IsValid, OutValue);\nreturn OutValue;");
 			return CustomExpression->Compile(Compiler, 0);
 		}
-			break;
 		case 3:
 		{
 			CustomExpression->OutputType = ECustomMaterialOutputType::CMOT_Float4;
@@ -104,7 +101,6 @@ int32 UST_BoidsSamplerExpression::Compile( FMaterialCompiler* Compiler, int32 Ou
 			CustomExpression->Code = TEXT("bool IsValid;\nSampleBoidsColour(id, IsValid, OutValue);\nreturn 1;");
 			return CustomExpression->Compile(Compiler, 1);
 		}
-			break;
 		default:
 			break;
 	}
