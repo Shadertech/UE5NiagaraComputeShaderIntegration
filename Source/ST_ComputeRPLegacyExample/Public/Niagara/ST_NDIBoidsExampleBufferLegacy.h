@@ -33,7 +33,7 @@ public:
 		 readRef = InBuffer;
 	 }
 
-	 FShaderResourceViewRHIRef GetBuffer()
+	 FShaderResourceViewRHIRef GetBuffer() const
 	 {
 		return readRef;
 	 }
