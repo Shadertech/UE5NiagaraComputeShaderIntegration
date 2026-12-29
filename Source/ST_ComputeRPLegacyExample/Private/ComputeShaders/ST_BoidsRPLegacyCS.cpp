@@ -26,7 +26,7 @@ void FST_BoidsExampleUniformParameters::Bind(const FShaderParameterMap& Paramete
 	alignmentFactor.Bind(ParameterMap, TEXT("alignmentFactor"));
 }
 
-void FST_BoidsExampleUniformParameters::SetParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
+void FST_BoidsExampleUniformParameters::SetParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
 {
 	if (numBoids.IsBound())
 	{
@@ -126,7 +126,7 @@ FST_BoidsRPInitLegacyExampleCS::FST_BoidsRPInitLegacyExampleCS(const ShaderMetaT
 
 // ____________________________________________ Set Uniform Parameters
 
-void FST_BoidsRPInitLegacyExampleCS::SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
+void FST_BoidsRPInitLegacyExampleCS::SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
 {
 	boidsExampleUniformParameters.SetParameters(BatchedParameters, BoidCurrentParameters, _deltaTime);
 }
@@ -172,7 +172,7 @@ FST_BoidsRPUpdateLegacyExampleCS::FST_BoidsRPUpdateLegacyExampleCS(const ShaderM
 
 // ____________________________________________ Set Uniform Parameters
 
-void FST_BoidsRPUpdateLegacyExampleCS::SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
+void FST_BoidsRPUpdateLegacyExampleCS::SetUniformParameters(FRHIBatchedShaderParameters& BatchedParameters, const FST_BoidCurrentParameters& BoidCurrentParameters, float _deltaTime)
 {
 	boidsExampleUniformParameters.SetParameters(BatchedParameters, BoidCurrentParameters, _deltaTime);
 }

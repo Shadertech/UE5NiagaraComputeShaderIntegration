@@ -102,7 +102,7 @@ struct FST_BoidsRDGStateData
 		}
 	}
 
-	bool WaitingOnInitFence()
+	bool WaitingOnInitFence() const
 	{
 		return (!InitFence.IsValid() || !InitFence->Poll());
 	}
