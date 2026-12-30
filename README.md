@@ -84,6 +84,16 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Release Notes
 
+### v0.1.6
+- Bug Fix | Boids compute passes no longer read and write the same buffer
+- Bug Fix | Mac editor build with Xcode 26 (unreachable code errors)
+- Improvement | Const-correctness
+- Supports: UE 5.9.x
+- Supports: UE 5.8.x
+- Supports: UE 5.7.x
+- Supports: UE 5.6.x
+- Supports: UE 5.5.x
+
 ### v0.1.5
 - Improvement | Mac OS & Linux Support
 - Supports: UE 5.7.x
