@@ -52,6 +52,14 @@ struct FST_PingPongBuffer
 		UST_ComputeFunctionLibrary::RegisterUAV(GraphBuilder, WritePooled, writeName, WriteScopedRef, WriteScopedUAV);
 	}
 
+	/** Extracts the written buffer as the next read buffer and makes the old read buffer the next write target. */
+	void QueueExtractionAndSwap(FRDGBuilder& GraphBuilder)
+	{
+		TRefCountPtr<FRDGPooledBuffer> PreviousRead = ReadPooled;
+		GraphBuilder.QueueBufferExtraction(WriteScopedRef, &ReadPooled);
+		WritePooled = MoveTemp(PreviousRead);
+	}
+
 	~FST_PingPongBuffer()
 	{
 		ReleaseData();
